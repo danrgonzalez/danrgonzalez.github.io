@@ -17,6 +17,8 @@ Name note: he publishes as "D. Rodriguez Gonzalez". The GitHub and LinkedIn hand
   - [Stage, validate, promote](https://danrgonzalez.github.io/notes/04-stage-validate-promote.html): pipelines that write nothing until every check passes, with dry run as the default
   - [Agree on the decision before the code](https://danrgonzalez.github.io/notes/05-agree-on-the-decision-before-the-code.html): surface methodology decisions and their trade-offs before implementation
   - [Evaluating activity recognition honestly](https://danrgonzalez.github.io/notes/06-evaluating-activity-recognition-honestly.html): held-out subjects, macro F1, matched protocols and open-set testing
+  - [Reproducible randomness through hashing](https://danrgonzalez.github.io/notes/07-reproducible-randomness-through-hashing.html): compute each record's random draw from its ID, so it stays the same as the data changes
+  - [A multi-agent review pipeline](https://danrgonzalez.github.io/notes/08-a-multi-agent-review-pipeline.html): separate finding problems from checking them, and have a person make the final decisions
 
 ## Contact
 

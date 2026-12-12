@@ -48,6 +48,8 @@ For larger changes, review runs in stages:
 3. Type checkers and linters run as part of the review. They have overruled me as often as they have overruled the agent.
 4. I do the final review myself.
 
+[A multi-agent review pipeline](08-a-multi-agent-review-pipeline.md) covers these stages in more detail.
+
 ## What I've learned
 
 - **Short beats long.** Remove rules that no longer catch anything.
