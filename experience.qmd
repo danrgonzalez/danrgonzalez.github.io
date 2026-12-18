@@ -6,7 +6,7 @@ toc-depth: 2
 toc-title: "On this page"
 ---
 
-Machine learning engineer with 10+ years of experience delivering production statistical systems across media and advertising measurement, defense, and consulting. My focus is the methodology behind population-level estimates and the verification machinery that lets those systems change safely.
+Machine learning engineer with 10+ years of experience delivering production statistical systems across media and advertising measurement, defense, and consulting. My focus is the methodology behind population-level estimates and the verification machinery that lets those systems change safely. I settle open methodology questions with data before teams commit to a build.
 
 ## Roles
 
@@ -16,20 +16,20 @@ Machine learning engineer with 10+ years of experience delivering production sta
 :::
 [VideoAmp · Remote]{.role-org}
 
-Own audience-panel calibration end to end: the production pipelines that calibrate measurement panels to the population, from population targets through household weighting to the validation that gates every release. Owner of the population-targets and weighting workstreams of a cross-team methodology refresh, working with methodology, data science, and engineering partners.
+Engineering owner of the panels-and-weights domain: the production statistical and machine learning pipelines that set population targets and calibrate household weights for cross-screen audience measurement. Own methodology implementation, validation, deployment, and quarterly delivery end to end, and the population-targets and weighting workstreams of a cross-team methodology refresh, working with methodology, data science, and engineering partners.
 
 - **Replaced a legacy weighting system by first reproducing it.** Rebuilt the household-weighting pipeline config-first and reproduced a published week of the legacy system's output before moving it onto a new raking solver. Reconciliation gaps were traced to root causes in the legacy code instead of being written off as solver noise.
-- **Moved weighting to the market level, with the trade-offs shown first.** Solved each market's weights on its own instead of in regional clusters, so every market fits its own population targets. Before anyone chose, showed stakeholders what each option gains in fit and costs in weight dispersion, such as letting household weights fall below 1, and recorded the decision in an architecture decision record.
+- **Moved weighting to the market level, with the trade-offs shown first.** Solved each market's weights on its own instead of in regional clusters, so every market fits its own population targets. Before anyone chose, showed stakeholders what each option gains in fit and costs in weight dispersion, such as letting household weights fall below 1, and recorded the decision in an architecture decision record. Restructured a second weighting pipeline to solve per market, proven by a bit-for-bit rerun of a production delivery, and priced its options in full-scale solves before any decision.
 - **Measured what a method change does.** Built behavioral-preservation reports that test whether new weights shift what weighting should leave alone, such as program rankings and viewing-time distributions. They became the team's baseline for judging weighting changes.
-- **Settled a build question with data.** Showed that a faster preliminary data feed holds nearly all of the final feed's households and viewing, so faster reports reuse the production weights instead of a second weighting process built and run every quarter.
+- **Overturned a long-held assumption with data.** Showed that a faster preliminary data feed holds nearly all of the final feed's households and viewing, so faster reports reuse the production weights instead of a second weighting process built and run every quarter.
 - **Unified geographic mapping across teams.** Replaced two disagreeing zip-code-to-market maps with one versioned base map and a view per measurement cycle. My team defines the map and a partner team serves it, and far fewer households are left without a market.
-- **Migrated the team's core statistical pipelines** into a shared production monorepo: Bayesian household-composition inference, population targets from census and survey data, calibrated household weights, and new streaming-TV panels. Each followed the same scaffold → validate → promote path, with availability checks, schema enforcement, input snapshots, monitors, and parallelization that substantially shortened end-to-end runtime.
-- **Verification layer.** Validation gates that fail on distributional drift from historical baselines, a regression harness that re-solves frozen fixtures through the production code path at tight numerical tolerance, all-or-nothing writes for large parallel fan-outs, dry-run-by-default delivery runners, and run snapshots for reproducible replay. Replaying a production validation check over its history showed that, run on groups of markets, it hid errors in individual markets.
-- **Cross-team leadership.** Put design options and their trade-offs to methodology and engineering stakeholders for a decision before implementation, and wrote architecture decision records that now guide other teams' work. Led changes that span several teams' systems, and traced defects into partner teams' systems so their owners could fix them. Chair a weekly sync between the population-targets and weighting workstreams.
-- **Made the work runnable by others.** Rewrote the quarterly delivery runbooks so other engineers can run every delivery, with each step checked against the code and read-only production queries. Onboard engineers through code review, and wrote a glossary that translates methodology into engineering terms.
-- **AI-assisted engineering.** Since mid-2026, more than half of my merged changes have been co-written with a coding agent, run under a written playbook of verification rules. Agents fact-check documentation against the code and production before it merges, and parallel reviewer agents review pull requests, with each comment fact-checked against the code before it is posted. Built an agent skill, with its own evaluation set, and shared it with the team for filing tickets from notes.
+- **Migrated the team's core statistical pipelines** into a shared production monorepo: Bayesian household-composition inference, population targets from census and survey data (including broadband-aware targets from census microdata), calibrated household weights, and new streaming-TV panels. Each followed the same scaffold → validate → promote path, with availability checks, schema enforcement, input snapshots, monitors, and parallelization that substantially shortened end-to-end runtime.
+- **Verification layer.** Validation gates that fail on distributional drift from historical baselines, a regression harness that re-solves frozen fixtures through the production code path at tight numerical tolerance, all-or-nothing writes for large parallel fan-outs, dry-run-by-default delivery runners, and run snapshots for reproducible replay. Replaying a production validation check over its history showed that, run on groups of markets, it hid errors in individual markets. Population-target runs now fail if any market is missing, instead of silently dropping its households.
+- **Cross-team leadership.** Put design options and their trade-offs to methodology and engineering stakeholders for a decision before implementation, and wrote architecture decision records that now guide other teams' work. Led changes that span several teams' systems, including the rollout of a new state data-privacy restriction ahead of its legal deadline, and traced defects into partner teams' systems so their owners could fix them. Chair a weekly sync between the population-targets and weighting workstreams.
+- **Made the work runnable by others.** Automated the quarterly population-targets delivery so it runs with no manual step. Rewrote the quarterly delivery runbooks so other engineers can run every delivery, with each step checked against the code and read-only production queries; the check caught an unguarded migration that would have deleted a delivered production table. Onboard engineers through code review, and wrote a glossary that translates methodology into engineering terms.
+- **AI-assisted engineering.** Develop agent-first under written verification rules: agents execute, and verification gates and review decide what ships. Since mid-2026, more than half of my merged changes have been co-written with a coding agent. Agents fact-check documentation against the code and production before it merges, and parallel reviewer agents review pull requests, with each comment fact-checked against the code before it is posted. Built an agent skill, with its own evaluation set, and shared it with the team for filing tickets from notes.
 
-[Snowflake · Snowpark · Airflow · Python · cvxpy · scikit-learn · XGBoost · Datadog]{.stack}
+[Snowflake · Snowpark · Snowpark Container Services · Airflow · Python · cvxpy · scikit-learn · XGBoost · Datadog]{.stack}
 
 ::: {.role-header}
 ### Lead / Senior Machine Learning Engineer
@@ -39,9 +39,9 @@ Own audience-panel calibration end to end: the production pipelines that calibra
 
 Client-facing ML engineering: model training, evaluation, deployment, monitoring, and explainability.
 
-- Designed a standardized ML pipeline template, with preflight data checks, data-quality checks, training, promotion, and monitoring as ordered stages, adopted across engagements.
-- Led migration of production models from SAS to Python, validating each against its baseline with row-level output comparison before cutover.
-- Built a retrieval-augmented question-answering assistant on an LLM and a vector store.
+- Designed a standardized ML pipeline template, with preflight data checks, data-quality checks, training, promotion, and monitoring as ordered stages, adopted across engagements. Backed explainability and monitoring for production models across several new client deployments.
+- Led migration of production models from SAS to Python, validating each against its baseline with row-level output comparison before cutover, and cut the refactoring effort per model.
+- Built a retrieval-augmented HR question-answering assistant on an LLM and a vector store.
 
 [Databricks · SageMaker · MLflow · PySpark · XGBoost · LightGBM]{.stack}
 
@@ -62,7 +62,7 @@ Client-facing ML engineering: model training, evaluation, deployment, monitoring
 :::
 [DISH Network · Denver, CO]{.role-org}
 
-- Built a self-serve impressions forecasting tool that replaced manual estimates: users select any combination of segment attributes and a horizon and receive a forecast.
+- Built a self-serve impressions forecasting tool that replaced manual estimates as the basis for selling ad inventory: users select any combination of segment attributes and a horizon and receive a forecast.
 - Modeled each selection as a time series with trend and seasonality components and monitored forecast accuracy with MAPE.
 - Mentored junior staff in error analysis, machine learning, and cloud architecture.
 
@@ -100,12 +100,12 @@ Client-facing ML engineering: model training, evaluation, deployment, monitoring
 
 ## Skills
 
-**Methods.** Survey weighting and raking (IPF) · calibration estimators · Bayesian inference · convex optimization · population estimation · time-series forecasting · gradient boosting · deep learning for time series · reproducible probabilistic assignment with deterministic hashing
+**Methods.** Survey weighting and raking (IPF) · calibration estimators · census microdata (PUMS, ACS) · Bayesian inference · convex optimization · population estimation · time-series forecasting · gradient boosting · deep learning for time series · reproducible probabilistic assignment with deterministic hashing
 
 **Verification & reliability.** Distributional validation and drift detection · regression testing for nondeterministic solvers · reproducibility and run versioning · dated model versioning with freshness guards · model monitoring
 
-**AI-assisted engineering.** Coding agents run under written verification playbooks · evaluated agent skills · multi-agent code review
+**AI-assisted engineering.** Claude Code · MCP · agent skills and plugins with eval sets · coding agents run under written verification playbooks · multi-agent code review
 
-**Languages & libraries.** Python · SQL · PySpark · PyTorch · scikit-learn · XGBoost · LightGBM · cvxpy · statsmodels · NumPy · SciPy · pandas
+**Languages & libraries.** Python · SQL · Snowpark · PySpark · PyTorch · scikit-learn · XGBoost · LightGBM · cvxpy · statsmodels · Prophet · NumPy · SciPy · pandas
 
-**Platforms.** Snowflake (Snowpark, Container Services, Model Registry) · AWS (SageMaker, Lambda, Athena, EMR, EKS, S3) · Databricks · Airflow · Docker · Kubernetes · GitHub Actions · GitLab CI · MLflow · Datadog
+**Platforms.** Snowflake (Snowpark, Container Services, Model Registry) · AWS (SageMaker, Lambda, Athena, Redshift, EMR, EKS, S3) · Databricks · Airflow · Docker · Kubernetes · GitHub Actions · GitLab CI · MLflow · Datadog · Flyway · Databricks Asset Bundles

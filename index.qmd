@@ -97,7 +97,7 @@ I put design options and their trade-offs to methodology and engineering partner
 
 ::: {}
 ### Turn every correction into a rule
-I work with AI coding agents under a written playbook. Each rule traces back to the mistake that produced it, and verification is part of every task.
+I work with AI coding agents under a written playbook. Agents execute; verification gates and review decide what ships. Each rule traces back to the mistake that produced it.
 :::
 :::
 
