@@ -105,7 +105,7 @@ I work with AI coding agents under a written playbook. Agents execute; verificat
 
 I have spent more than ten years shipping machine learning in media and advertising measurement, defense, and consulting. Today I own production pipelines that calibrate audience-measurement panels to the population. I hold a Doctor of Computer Science in big data analytics; my doctoral research applied residual neural networks to open-set human activity recognition. Before moving into data science, I worked as a field applications engineer for hardware and research organizations.
 
-See [Experience](experience.qmd) for roles, [Projects](projects.qmd) for things I build on my own time, and [Research](research.qmd) for publications.
+See [Experience](experience.qmd) for roles, [Projects](projects.qmd) for things I build on my own time, [Research](research.qmd) for publications, and [Notes](notes.qmd) for short essays.
 
 ## Contact
 
